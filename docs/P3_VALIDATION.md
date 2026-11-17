@@ -149,6 +149,8 @@ P2 圆孔内部是没有相应腕中心构型的位置；这里的奇异性在�
 
 常规全套的部分运行中，旧 P1 绘图测试 `test_rendered_tool_axes_and_wrist_rings_use_p0_frames` 出现过 Matplotlib 3D 投影内部 `RuntimeWarning: overflow encountered in dot`；157 项仍全部通过。随后定向测试及 `python -m pytest -q -W error::RuntimeWarning --tb=long` 的全套复跑均通过，未复现该警告。没有修改或屏蔽 P1；P3 实际图片检查正常。该绘图库警告作为已观察限制保留，不宣称已永久修复。
 
+独立审阅者复核了 zi/oi、世界角速度 FD、输入/输出双侧尺度处理、三种孤立构型、径向缺失方向和图像，未发现 Critical、Important 或可执行的 Minor 级 P3 问题。审阅全套为 **157 passed, 1 warning**，上述 P1 绘图库警告再次出现，因此仍保留未解决状态；执行者最近一次常规全套则为 157 passed 无警告。没有将这种间歇现象说成永久修复。
+
 ## 9. 局限与引用边界
 
 本阶段隔离验证两个典型机制和指定的两条逼近路线，没有仿真控制器、动力学、碰撞、实机硬件或所有同时奇异的组合。特征长度和数值阈值是分析约定，不是机器人的固定物理性能。Ubuntu 尚未实测；缺少中文字体时使用英文回退。
