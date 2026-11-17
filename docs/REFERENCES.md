@@ -17,4 +17,10 @@
 5. [petercorke/robotics-toolbox-python](https://github.com/petercorke/robotics-toolbox-python)  
    参考：经典 Stanford 机器人 RRPRRR 结构及运动学背景；核心程序不把工具箱 Stanford 模型当作运行依赖。
 
-**待 P0 补充：** 本项目最终采纳的 Stanford Arm DH 参数和关节限位的准确出处、坐标系约定，以及采用的教学简化假设。引用开源项目不意味着其采用相同的机器人参数。
+## P0 实际采纳的运动学资料
+
+- Stanford Engineering Everywhere，CS223A，[Kinematics-2 讲义](https://see.stanford.edu/materials/aiircs223a/handout3_Kinematics-2.pdf)，访问日期 2026-11-17。PDF 第 4 页定义改进 DH `Rx(alpha_(i-1)) Tx(a_(i-1)) Rz(theta_i) Tz(d_i)`，第 6～7 页列出 Stanford Scheinman Arm 参数表。本项目只据此选坐标系和 DH 拓扑。
+- 基座高 0.35 m、肩偏置 0.15 m、工具长 0.12 m，以及全部限位和参考伸长为**本项目自行选定的教学参数**；不声称来自讲义或历史实机标定。
+- 本次 P0 没有使用上述 GitHub 工程源码、现成模型、报告或图像。运动学和测试在本仓库内实现，独立验证见 [MODEL.md](MODEL.md)。
+
+引用开源项目不意味着其采用相同参数，也不意味着它是本项目实际算法来源。
