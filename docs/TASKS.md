@@ -1,6 +1,6 @@
 # 开发任务与验收标准
 
-本文件与 GitHub Issues 同步规划。2026-11-17：**P0～P2 已合并，P3 已实现并验证**（见 [P0](P0_VALIDATION.md)、[P1](P1_VALIDATION.md)、[P2](P2_VALIDATION.md)、[P3 记录](P3_VALIDATION.md)）；P4 仍待完成。
+本文件与 GitHub Issues 同步规划。2026-11-17：**P0～P3 已合并，P4 成果已整理并复现，待最终 PR 审查**。见 [P0](P0_VALIDATION.md)、[P1](P1_VALIDATION.md)、[P2](P2_VALIDATION.md)、[P3](P3_VALIDATION.md)、[P4 验收记录](P4_VALIDATION.md)。
 
 ## P0｜模型与正运动学
 
@@ -42,9 +42,9 @@
 
 ## P4｜整理与交付
 
-- [ ] 将动画、工作空间和奇异性主要结果汇总。
-- [ ] 完成通俗易懂的中文实验说明：模型、方法、参数、结果、局限。
-- [ ] README 补充 Windows / Ubuntu 可复现运行方法。
-- [ ] 检查代码、图表与引用归属，保留自己的理解和实验设计。
+- [x] 将动画、工作空间和奇异性主要结果汇总。
+- [x] 完成通俗易懂的中文实验说明：模型、方法、参数、结果、局限。
+- [x] README 补充 Windows / Ubuntu 运行方法（Windows 已实测，Ubuntu 尚未验证）。
+- [x] 检查代码、图表与引用归属，保留自己的理解和实验设计。
 
 **验收：** 能按 README 重现主要结果；报告中的数值描述与实际输出一致。
