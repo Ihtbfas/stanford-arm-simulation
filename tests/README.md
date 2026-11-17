@@ -10,4 +10,9 @@ P1 新增：
 - `test_visualization.py`：圆柱端点、实际工具轴与腕环、图像导出及等比例轴。
 - `test_animation_cli.py`：真实小 GIF 逐帧解码、关节日志、非法选项与 FFmpeg 缺失时的格式选择。
 
-雅可比及奇异性测试尚未实施。环境与实测结果见 `docs/P0_VALIDATION.md` 和 `docs/P1_VALIDATION.md`。
+P2 新增：
+
+- `test_workspace.py`：手算位置、独立几何、配对采样、伸缩两端、尾关节不变性、工具偏置范数和数据抽查。
+- `test_workspace_cli.py`：真实入口、保存后 NPZ/JSON/P0 核对、图片重新打开、展示副本一致及非法参数。
+
+雅可比及奇异性测试尚未实施。环境与实测结果见 `docs/P0_VALIDATION.md`、`docs/P1_VALIDATION.md` 和 `docs/P2_VALIDATION.md`。
