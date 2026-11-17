@@ -2,7 +2,50 @@
 
 机器人学课程个人作业，关节结构为 **RRPRRR**。核心模型、DH 变换和正运动学自行编写，不依赖 Robotics Toolbox，也不复制同类作业的成品代码或报告。
 
-**当前完成 P0～P3：正运动学、动画、位置工作空间与奇异性分析。** P4 完整报告尚未实施。见 [阶段任务](docs/TASKS.md) 和 [P3 Issue #4](https://github.com/Ihtbfas/stanford-arm-simulation/issues/4)。各阶段保留已验证的早期核心与参数原样。
+**P0～P4 成果已整理：正运动学、动画、工作空间、奇异性与中文报告。** 最终交付见 [实验报告](docs/REPORT.md)、[课堂展示提纲](docs/DEMO_GUIDE.md)、[P4 验收记录](docs/P4_VALIDATION.md)。P4 保持 P0～P3 的算法、参数和测试原样，等待最终 PR 审查。
+
+## 先看成果与完整复现
+
+课堂建议：先看结构并播放完整视频，再看工作空间，最后讲两类奇异性。详细顺序在展示提纲中；下面各阶段章节说明原理和选项。
+
+| 成果 | 仓库中可查看 | 本地完整结果（复现后） |
+|---|---|---|
+| 中文报告、讲解提纲 | `docs/REPORT.md`、`docs/DEMO_GUIDE.md` | 同左 |
+| 运动动画 | [12 s、2 倍速 GIF](docs/media/p1_preview.gif)、[关键帧](docs/media/p1_keyframe.png) | `outputs/p1/animation.mp4`：24 s 原速；`initial.png`、`motion.json` |
+| 工作空间 | `docs/media/p2_*.png` | `outputs/p2/`：4 张图、`metadata.json`、`workspace_samples.npz` |
+| 奇异性 | `docs/media/p3_*.png` | `outputs/p3/`：姿态图、趋势、谱图、`analysis.json`、`singularity_data.npz` |
+| 最终提交包 | 完整视频和 ZIP 不进入 Git | `outputs/p4/stanford_arm_submission.zip`，展开目录 `outputs/p4/submit/` |
+
+本地交付包已整理源代码、依赖、测试、报告、展示图片、完整 MP4、原始数据与本次运行日志；入口为包内 `START_HERE.md`。Git clone 不含这个被忽略的 ZIP；克隆后可用下列命令生成等价的实验成果。P4 在新环境中使用 `outputs/p4/reproduced/p0`～`p3` 隔离复现，未覆盖早期输出，完整记录见 P4 验收。
+
+安装下文的 Python 环境后，在仓库根目录**整段复制运行**即可复现各阶段（MP4 要先让 `ffmpeg` 出现在 PATH）：
+
+```powershell
+cd D:\robot
+.\.venv\Scripts\python.exe scripts/check_fk.py --output outputs/p0/fk.json
+if ($LASTEXITCODE -ne 0) { throw 'P0 failed' }
+.\.venv\Scripts\python.exe scripts/animate.py --format auto --preview outputs/p1/preview.gif --keyframe outputs/p1/keyframe.png
+if ($LASTEXITCODE -ne 0) { throw 'P1 failed' }
+.\.venv\Scripts\python.exe scripts/plot_workspace.py --include-tool
+if ($LASTEXITCODE -ne 0) { throw 'P2 failed' }
+.\.venv\Scripts\python.exe scripts/analyze_singularity.py
+if ($LASTEXITCODE -ne 0) { throw 'P3 failed' }
+.\.venv\Scripts\python.exe -m pytest -q
+if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
+```
+
+`auto` 在没有 FFmpeg 时导出完整 GIF；需要保证输出 MP4 时改用 `--format mp4`，缺少 FFmpeg 会明确报错。已有 FFmpeg 的本机完成了全片解码和帧图检查；桌面播放器/交互窗口未自动测试，课堂前按展示提纲再打开一次。
+
+Ubuntu 对应整段命令（**尚未实测**；需 Python 3.12、venv 支持，MP4 另需 FFmpeg）：
+
+```bash
+set -e
+.venv/bin/python scripts/check_fk.py --output outputs/p0/fk.json
+.venv/bin/python scripts/animate.py --format auto --preview outputs/p1/preview.gif --keyframe outputs/p1/keyframe.png
+.venv/bin/python scripts/plot_workspace.py --include-tool
+.venv/bin/python scripts/analyze_singularity.py
+.venv/bin/python -m pytest -q
+```
 
 ## 模型约定
 
@@ -181,9 +224,14 @@ Python 3.12.15 下三个手算位姿、200 组独立几何核对、移动轴、�
 | `docs/P1_VALIDATION.md` | P1 媒体与几何检查记录 |
 | `docs/P2_VALIDATION.md` | P2 数据、形状解释与验收记录 |
 | `docs/P3_VALIDATION.md` | P3 构型、量纲、阈值、误差与物理解释 |
+| `docs/REPORT.md` | 完整中文实验报告与真实结果图 |
+| `docs/DEMO_GUIDE.md` | 约 5 分钟的展示顺序、讲解与追问 |
+| `docs/P4_VALIDATION.md` | 干净环境复现、媒体/提交包检查与限制 |
 | `docs/media/` | GitHub 可查看的动画预览与工作空间 PNG |
 | `docs/REFERENCES.md` | 引用来源和使用边界 |
 | `docs/TASKS.md` | P0～P4 进度 |
 | `outputs/` | 本地视频、图片、关节日志，默认不提交 |
 
 计算模型采用理想刚体运动学，不含碰撞检查、动力学或实机标定。显示外形只用于教学辨认，不代表真实机械尺寸。“合法参考构型”仅表示关节范围合法，不能据此推断安全性或非奇异性。
+
+使用 AI 辅助实现、验证及整理文字，提交者应按课程要求披露并能独立解释实验；不承诺查重比例。历史阶段验收文档保留当时的任务状态，以本 README、REPORT 和 P4 验收记录为最终交付索引。
