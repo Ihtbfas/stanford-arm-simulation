@@ -2,7 +2,7 @@
 
 机器人学课程个人作业，关节结构为 **RRPRRR**。核心模型、DH 变换和正运动学自行编写，不依赖 Robotics Toolbox，也不复制同类作业的成品代码或报告。
 
-**当前完成 P0 正运动学和 P1 三维运动动画。** P2 工作空间、P3 雅可比与奇异性、P4 完整报告尚未实施。见 [阶段任务](docs/TASKS.md)、[P0 Issue #1](https://github.com/Ihtbfas/stanford-arm-simulation/issues/1) 和 [P1 Issue #2](https://github.com/Ihtbfas/stanford-arm-simulation/issues/2)。P1 保留已合并的 P0 参数与运动学文件原样。
+**当前完成 P0 正运动学、P1 动画和 P2 位置工作空间。** P3 雅可比与奇异性、P4 完整报告尚未实施。见 [阶段任务](docs/TASKS.md)、[P0 Issue #1](https://github.com/Ihtbfas/stanford-arm-simulation/issues/1)、[P1 Issue #2](https://github.com/Ihtbfas/stanford-arm-simulation/issues/2) 和 [P2 Issue #3](https://github.com/Ihtbfas/stanford-arm-simulation/issues/3)。P2 保留已合并的 P0/P1 核心原样。
 
 ## 模型约定
 
@@ -92,6 +92,28 @@ Windows PowerShell，在仓库根目录运行：
 
 实际媒体参数、检查方法和限制见 [P1 验收记录](docs/P1_VALIDATION.md)。完整视频与原始日志留在被忽略的 `outputs/p1/`；按 Issue #2 要求，仅提交短预览和关键帧。
 
+## P2 工作空间与复现
+
+```powershell
+cd D:\robot
+.\.venv\Scripts\python.exe scripts/plot_workspace.py --include-tool --media-dir docs/media
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+无需新增依赖。主研究采用 P0 的**腕中心位置** `frame_transforms(q,model)[3,:3,3]`，只采样 J1～J3，后三关节固定。每组 **24,000** 个构型，固定种子 **20261117**。对比 q3 的 **[0.20,0.45]、[0.20,0.65]、[0.20,0.90] m**，各组 J1/J2 样本和 J3 单位随机数完全配对，只收窄采样窗口，不修改 P0 限位。
+
+![P2 腕中心三个投影](docs/media/p2_wrist_projections.png)
+
+![P2 第三关节伸缩范围对比](docs/media/p2_extension_comparison.png)
+
+三维图、三投影、伸缩对比和工具点对照保存到 `outputs/p2/`；指定 `--media-dir` 时将 PNG 同步复制到展示目录。`workspace_samples.npz` 保存各组原始 q 与位置，`metadata.json` 保存模型快照、单位、采样范围、种子、观测极值和 FK 抽查结果。大数据文件默认不提交。
+
+`--samples` 和 `--seed` 调整采样；`--q3-max 0.45 0.65` 指定比较上限，程序始终加入 P0 完整范围；`--output-dir` 改输出目录。`--include-tool` 另采样腕角并计算真实工具点，前三关节与腕中心样本配对；图中单独标注，不能当成同一对象。工具对照图只放大显示中心 XY 区域。
+
+从 [P0 几何关系](docs/MODEL.md) 可知，0.15 m 的肩偏置使腕中心无法贴近竖直轴；最小/最大伸长形成球壳状距离范围，肩部角限位截去下部的一大部分。增大 J3 上限会向外、向上扩展范围，并稍微降低最低可达高度，但不会消除肩偏置形成的轴向空缺。J1 限位与正负肩角共同影响方位覆盖，不能直接画成固定 20° 扇形缺口。
+
+点云在关节空间均匀采样，空间点密度不均匀；有限点云不提供精确边界、体积或完整位姿空间。逐项推导、实际数据和图像检查见 [P2 验收记录](docs/P2_VALIDATION.md)。
+
 ## P0 Python 调用
 
 ```python
@@ -119,11 +141,15 @@ Python 3.12.15 下三个手算位姿、200 组独立几何核对、移动轴、�
 | `stanford_arm/motion.py` | P1 分段关节命令和五次平滑插值 |
 | `stanford_arm/visualization.py` | 实体几何、工具姿态、轨迹和导出 |
 | `scripts/animate.py` | P1 统一运行入口 |
+| `stanford_arm/workspace.py` | P2 采样、P0 位置计算和保存数据抽查 |
+| `stanford_arm/workspace_plots.py` | 腕中心、伸缩与工具点绘图 |
+| `scripts/plot_workspace.py` | P2 统一入口和参数记录 |
 | `tests/test_*.py` | 运动学、模型与脚本测试 |
 | `docs/MODEL.md` | 参数、坐标系与独立推导 |
 | `docs/P0_VALIDATION.md` | 实际验收记录 |
 | `docs/P1_VALIDATION.md` | P1 媒体与几何检查记录 |
-| `docs/media/` | GitHub 可查看的关键帧和短 GIF |
+| `docs/P2_VALIDATION.md` | P2 数据、形状解释与验收记录 |
+| `docs/media/` | GitHub 可查看的动画预览与工作空间 PNG |
 | `docs/REFERENCES.md` | 引用来源和使用边界 |
 | `docs/TASKS.md` | P0～P4 进度 |
 | `outputs/` | 本地视频、图片、关节日志，默认不提交 |
