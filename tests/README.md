@@ -15,4 +15,9 @@ P2 新增：
 - `test_workspace.py`：手算位置、独立几何、配对采样、伸缩两端、尾关节不变性、工具偏置范数和数据抽查。
 - `test_workspace_cli.py`：真实入口、保存后 NPZ/JSON/P0 核对、图片重新打开、展示副本一致及非法参数。
 
-雅可比及奇异性测试尚未实施。环境与实测结果见 `docs/P0_VALIDATION.md`、`docs/P1_VALIDATION.md` 和 `docs/P2_VALIDATION.md`。
+P3 新增：
+
+- `test_singularity.py`：几何与世界角速度差分、移动列/J6、解析行列式、隔离候选秩、归一化及限位边界。
+- `test_singularity_cli.py`：真实实验入口、保存矩阵/趋势数据、图片重读和非法参数。
+
+各阶段真实环境与结果见 `docs/P0_VALIDATION.md`～`docs/P3_VALIDATION.md`。P4 尚未实施。

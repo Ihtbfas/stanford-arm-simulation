@@ -24,3 +24,9 @@
 - 本次 P0 没有使用上述 GitHub 工程源码、现成模型、报告或图像。运动学和测试在本仓库内实现，独立验证见 [MODEL.md](MODEL.md)。
 
 引用开源项目不意味着其采用相同参数，也不意味着它是本项目实际算法来源。
+
+## P3 原理参考
+
+- Lynch 与 Park，Modern Robotics，[3.2.2 Angular Velocities](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-2-angular-velocities/)，用于核对 `Rdot R^T` 的世界角速度表达。
+- 同教材 [5.3 Singularities](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)，用于秩亏与瞬时运动方向损失的概念。访问日期 2026-11-17。
+- P3 实现使用本项目的几何速度顺序 `[v_tcp;omega_world]`，不直接套用其他螺旋 twist 排序；雅可比列由 P0 zi/oi 自行构造，未调用教材代码或外部机器人工具箱。
