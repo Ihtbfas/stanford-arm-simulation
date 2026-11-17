@@ -76,8 +76,8 @@ def plot_singularity_results(cases, arrays, model, length_scale, rtol, directory
                 label6.set_position_3d(wrist+0.28*z6+[0.02,0,0])
                 lost.set_visible(i==2); lost_label.set_visible(i==2)
                 if i==2:
-                    tangent=np.array([-np.sin(q[i,0]),np.cos(q[i,0]),0])
-                    end=wrist+0.23*tangent
+                    missing_direction=np.array([-np.sin(q[i,0]),np.cos(q[i,0]),0])
+                    end=wrist+0.23*missing_direction
                     lost.set_data_3d(np.array([wrist,end]).T)
                     lost_label.set_position_3d(end+[0,0,0.16])
                 heading.set_text(case_labels[i])

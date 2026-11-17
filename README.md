@@ -2,7 +2,7 @@
 
 机器人学课程个人作业，关节结构为 **RRPRRR**。核心模型、DH 变换和正运动学自行编写，不依赖 Robotics Toolbox，也不复制同类作业的成品代码或报告。
 
-**当前完成 P0 正运动学、P1 动画和 P2 位置工作空间。** P3 雅可比与奇异性、P4 完整报告尚未实施。见 [阶段任务](docs/TASKS.md)、[P0 Issue #1](https://github.com/Ihtbfas/stanford-arm-simulation/issues/1)、[P1 Issue #2](https://github.com/Ihtbfas/stanford-arm-simulation/issues/2) 和 [P2 Issue #3](https://github.com/Ihtbfas/stanford-arm-simulation/issues/3)。P2 保留已合并的 P0/P1 核心原样。
+**当前完成 P0～P3：正运动学、动画、位置工作空间与奇异性分析。** P4 完整报告尚未实施。见 [阶段任务](docs/TASKS.md) 和 [P3 Issue #4](https://github.com/Ihtbfas/stanford-arm-simulation/issues/4)。各阶段保留已验证的早期核心与参数原样。
 
 ## 模型约定
 
@@ -114,6 +114,34 @@ cd D:\robot
 
 点云在关节空间均匀采样，空间点密度不均匀；有限点云不提供精确边界、体积或完整位姿空间。逐项推导、实际数据和图像检查见 [P2 验收记录](docs/P2_VALIDATION.md)。
 
+## P3 雅可比与奇异性复现
+
+```powershell
+cd D:\robot
+.\.venv\Scripts\python.exe scripts/analyze_singularity.py --media-dir docs/media
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+不新增依赖。以 P0 TCP 为完整雅可比参考点，速度顺序为 `[世界线速度;世界角速度]`，R/P 列按改进 DH 的 zi/oi 分别构造。另取腕中心前三关节位置矩阵 A 和末三关节角速度矩阵 C。
+
+采用特征长度 **L=0.55 m**（P0 伸缩区间中点），同时缩放输入 q3/L 与输出 v/L。数值秩按 `sigma > 1e-9*sigma_max`；有限差分步长分别为 **1e-6 rad / 1e-6 m**，旋转部分使用 `Rdot R^T` 的世界角速度。
+
+| 构型 | q（角 deg，第三项 m） | rank(Abar,C,Jbar) |
+|---|---|---|
+| 正常 | [25,40,0.55,−35,50,20] | (3,3,6) |
+| 腕部奇异 | 只将 q5 改为 0 | (3,2,5) |
+| 本体奇异 | 只将 q2 改为 0 | (2,3,5) |
+
+![P3 姿态对比](docs/media/p3_pose_comparison.png)
+
+![P3 接近奇异的数值趋势](docs/media/p3_singularity_trends.png)
+
+默认验证 3 个代表构型和 16 个随机正常构型，并分别将 q2/q5 从正侧 20° 逼近 1e-6°；精确零角单独验证。输出位于 `outputs/p3/`：`analysis.json` 记录构型、矩阵、阈值和 FD 误差，`singularity_data.npz` 保存差分与趋势数据，三张 PNG 展示姿态、趋势和奇异值谱。`--media-dir` 复制主要 PNG 供审查。
+
+可用 `--length-scale`、`--rtol`、`--sweep-points`、`--random-checks`、`--seed` 和 `--output-dir` 调整实验。不同 L 会改变奇异值大小，不能混用；非零角很接近候选时可能病态，但不能仅凭角度小就声称数学上已经奇异。
+
+腕部 q5=0 时 J4/J6 轴重合；本体 q2=0 时腕中心两个位置速度列相关。它们描述当前姿态的瞬时运动能力损失，不能等同于 P2 工作空间孔内的不可达位置，也不能由关节碰到限位直接推断。完整推导、实际奇异值、FD 结果和绘图库警告记录见 [P3 验收说明](docs/P3_VALIDATION.md)。
+
 ## P0 Python 调用
 
 ```python
@@ -144,11 +172,15 @@ Python 3.12.15 下三个手算位姿、200 组独立几何核对、移动轴、�
 | `stanford_arm/workspace.py` | P2 采样、P0 位置计算和保存数据抽查 |
 | `stanford_arm/workspace_plots.py` | 腕中心、伸缩与工具点绘图 |
 | `scripts/plot_workspace.py` | P2 统一入口和参数记录 |
+| `stanford_arm/singularity.py` | P3 几何雅可比、独立 FD、归一化和秩/SVD |
+| `stanford_arm/singularity_plots.py` | 复用 P1 姿态与数值图 |
+| `scripts/analyze_singularity.py` | P3 固定构型与接近奇异的实验入口 |
 | `tests/test_*.py` | 运动学、模型与脚本测试 |
 | `docs/MODEL.md` | 参数、坐标系与独立推导 |
 | `docs/P0_VALIDATION.md` | 实际验收记录 |
 | `docs/P1_VALIDATION.md` | P1 媒体与几何检查记录 |
 | `docs/P2_VALIDATION.md` | P2 数据、形状解释与验收记录 |
+| `docs/P3_VALIDATION.md` | P3 构型、量纲、阈值、误差与物理解释 |
 | `docs/media/` | GitHub 可查看的动画预览与工作空间 PNG |
 | `docs/REFERENCES.md` | 引用来源和使用边界 |
 | `docs/TASKS.md` | P0～P4 进度 |
