@@ -72,3 +72,17 @@ def test_invalid_configuration_rejected(tmp_path, problem):
     path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError):
         load_model(path)
+
+
+@pytest.mark.parametrize("index", [3, 4, 5])
+@pytest.mark.parametrize("field", ["a_prev_m", "d_offset_m"])
+def test_displaced_wrist_configuration_rejected(tmp_path, index, field):
+    from stanford_arm.model import load_model
+
+    data = json.loads(CONFIG.read_text(encoding="utf-8"))
+    data["joints"][index][field] = 0.1
+    path = tmp_path / "displaced_wrist.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    # P0 把 frame3 导出为腕中心，只接受后三节原点重合的球腕。
+    with pytest.raises(ValueError, match="wrist"):
+        load_model(path)

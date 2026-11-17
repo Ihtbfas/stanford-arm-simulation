@@ -55,3 +55,19 @@ def test_cli_rejects_invalid_q_without_writing_results(tmp_path, distance):
     assert result.returncode == 2
     assert "error:" in result.stderr
     assert not output.exists()
+
+
+def test_cli_rejects_config_that_would_mislabel_wrist_center(tmp_path):
+    source = SCRIPT.parents[1] / "stanford_arm" / "config.json"
+    data = json.loads(source.read_text(encoding="utf-8"))
+    data["joints"][3]["d_offset_m"] = 0.1
+    config = tmp_path / "displaced_wrist.json"
+    config.write_text(json.dumps(data), encoding="utf-8")
+    output = tmp_path / "invalid.json"
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--config", str(config), "--q", "0", "0", "0.45", "0", "0", "0", "--output", str(output)],
+        cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", check=False,
+    )
+    assert result.returncode == 2
+    assert "wrist" in result.stderr
+    assert not output.exists()

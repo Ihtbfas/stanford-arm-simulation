@@ -61,7 +61,7 @@ python3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts/check_fk.py --q 0 0 0.7 0 0 0 --output outputs/p0_custom.json
 ```
 
-默认打印三个代表构型的 4×4 工具位姿。指定 `--output` 时还保存六个局部变换、七个世界变换（含基座）、腕中心、工具点与模型快照；省略时仅打印。`--config path/to/model.json` 可指定配置。限位含端点，非法形状、非有限值或越界会报错，不自动截断。可以从其他目录用脚本绝对路径启动。
+默认打印三个代表构型的 4×4 工具位姿。指定 `--output` 时还保存六个局部变换、七个世界变换（含基座）、腕中心、工具点与模型快照；省略时仅打印。`--config path/to/model.json` 可指定配置，后三节的 a 和 d 固定偏置必须保持零，工具长度只由 `tool_length_m` 调整，以保证腕中心标签准确。限位含端点，非法形状、非有限值或越界会报错，不自动截断。可以从其他目录用脚本绝对路径启动。
 
 ## Python 调用
 

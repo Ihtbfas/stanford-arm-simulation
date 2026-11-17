@@ -91,6 +91,10 @@ def load_model(path: str | Path | None = None) -> RobotModel:
             if not joint.limits[0] <= joint.reference <= joint.limits[1]:
                 raise ValueError("reference must be within joint limits")
             joints.append(joint)
+        # 当前把 frame3 原点作为腕中心。保留讲义中后三节零平移的
+        # 球腕拓扑；工具长度只用外部 tool_length_m 设置，避免错标腕中心。
+        if any(joint.a != 0 or joint.d_offset != 0 for joint in joints[3:]):
+            raise ValueError("wrist joints 4-6 require zero a and d offsets; use tool_length_m for tool offset")
         base_height = float(data["base_height_m"])
         tool_length = float(data["tool_length_m"])
         if not np.isfinite([base_height, tool_length]).all() or min(base_height, tool_length) < 0:
