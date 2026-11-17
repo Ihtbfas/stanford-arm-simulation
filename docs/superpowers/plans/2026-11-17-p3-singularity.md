@@ -54,7 +54,7 @@
 - [x] 标准实验实际运行，重读 NPZ/JSON/全部 PNG；姿态直接复用 P1 且没有连接轨迹。
 - [x] 记录构型、阈值、秩/奇异值、FD 误差、中文物理解释和限制。
 - [x] 独立审阅完成，无可执行 P3 问题；157 项通过，图像和验收记录已提交。
-- [ ] 推送并创建关联 Issue #4 的 PR，核对远端提交。
+- [x] 推送并创建关联 Issue #4 的 PR，核对远端提交（代码/图像交付 `648eb3d` 本地与远端一致）。
 
 ## 执行记录
 
@@ -68,3 +68,4 @@
 - Final review：未发现 Critical/Important/可执行 Minor 级 P3 问题；独立复核 157 passed，数学与图片一致。
 - Final known limitation：P1 Matplotlib 投影警告在审阅复跑中再次出现；执行者最新完整常规运行无警告，仍按间歇、未永久解决状态记录。不修改已验证早期模块，也不屏蔽警告。
 - Final scope：P4、控制/动力学、硬件安全、全部联合奇异、Ubuntu 及绘图库永久修复不属于本次完成声明。
+- Task 2 complete：[PR #9](https://github.com/Ihtbfas/stanford-arm-simulation/pull/9) 已创建，关联 Issue #4，待合并；主要图像、测试及验收记录均已推送。
