@@ -84,7 +84,7 @@ Windows PowerShell，在仓库根目录运行：
 .\.venv\Scripts\python.exe scripts/animate.py --format gif --fps 10 --width 720 --height 432
 ```
 
-为控制内存与文件体积，完整 GIF 上限为宽 720 像素、10 fps；MP4 保留请求的参数。`--duration` 缩放整套动作时长；`--output-dir` 指定结果目录。加 `--show` 可在导出后打开 Matplotlib 交互窗口，需要桌面环境。Ubuntu 用 `.venv/bin/python` 替换解释器路径；本次尚未在 Ubuntu 或交互窗口实测。
+为控制内存与文件体积，完整 GIF 上限为宽 720 像素、10 fps；MP4 保留请求的参数。GIF 自定义帧率会受 10 ms 帧延时量化影响，需要准确时长建议使用 10 fps；交付预览的 12 s 已实际累计验证。`--duration` 缩放整套动作时长；`--output-dir` 指定结果目录。加 `--show` 可在导出后打开 Matplotlib 交互窗口，需要桌面环境。Ubuntu 用 `.venv/bin/python` 替换解释器路径；本次尚未在 Ubuntu 或交互窗口实测。
 
 原始 24 s 分段：0～1 s 总览；1～11 s 依次独立转动 J1、J2、J4、J5、J6；11～15 s 演示 J3 从 0.43 m 伸至 0.76 m、缩至 0.28 m 后返回；15～23 s 六关节协调；23～24 s 停留。段内采用五次插值，连接处速度和加速度为零。
 

@@ -120,4 +120,12 @@ ffprobe 的实际参数见上表；FFmpeg 完整解码 480 帧返回 0，没有�
 
 本次实测 Windows 离线导出，未在 Ubuntu 或桌面交互窗口实测。低帧率短 GIF 用于审查，课堂连续播放优先使用 MP4。P2～P4 尚未实施。
 
+GIF 帧延时只能以 10 ms 为单位编码。自定义帧率可能使实际时长与日志中的名义时长略有不同：独立审阅用 6 fps 的六帧样例实际解码为 0.96 s，而不是 1 s。该非默认选项的小项暂不增加复杂的变帧时长编码；需要准确 GIF 时间时使用 1、2、4、5 或 10 fps。交付的 10 fps/12 s 预览不受影响，已逐帧累计验证。MP4 也不受这个 GIF 限制影响。
+
+## 8. 独立审阅
+
+独立审阅者检查了源码、全部测试、P0 核心文件的零差异以及 MP4 解码检查图，并重新运行全套测试（101 passed）。没有 Critical/Important 问题，结论为可提交 PR。唯一 Minor 为上面已说明的自定义 GIF 帧率时间量化，本次保留为已知限制。
+
+审阅未判断 P2～P4、任意自定义模型渲染、硬件速度、动力学、碰撞、制造几何、Ubuntu 或桌面交互播放。这些均属于本次范围之外或已明确未验证的内容，没有据此宣称完成。
+
 只查阅 Matplotlib 官方 [FFMpegWriter](https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.FFMpegWriter.html)、[PillowWriter](https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html) 和 [Poly3DCollection](https://matplotlib.org/stable/api/_as_gen/mpl_toolkits.mplot3d.art3d.Poly3DCollection.html) API 用法；轨迹、几何组织和动画代码在本项目内编写，没有使用现成 Stanford Arm 仿真工程。
